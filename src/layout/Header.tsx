@@ -4,7 +4,7 @@ import { Avatar, Box, Card } from "@mui/material";
 import { ReactComponent as TechCardLogo } from "../logo.svg";
 import { ReactComponent as SettingsIcon } from "../assets/icons/settings.svg";
 import { ReactComponent as MoreIcon } from "../assets/icons/more.svg";
-import { useDispatch, useSelector, useStore } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../store/profile";
 import { fetchAllProfilesData } from "../store/profile/actions";
 import { useEffect } from "react";
@@ -13,9 +13,7 @@ const Header = () => {
   useEffect(() => {
     dispatch(fetchAllProfilesData());
   }, [dispatch]);
-  const { data, loading, error } = useSelector(
-    (state: RootState) => state.profile,
-  );
+  const { data } = useSelector((state: RootState) => state.profile);
 
   return (
     <Card
