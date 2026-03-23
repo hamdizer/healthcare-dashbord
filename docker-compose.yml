@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  react-app:
+    build:
+      context: .
+      args:
+        REACT_APP_TIMEOUT: 5000
+        REACT_APP_API_URL: https://fedskillstest.coalitiontechnologies.workers.dev
+        REACT_APP_USERNAME: coalition
+        REACT_APP_PASSWORD: skills-test
+    ports:
+      - "3000:80"
+    restart: unless-stopped
